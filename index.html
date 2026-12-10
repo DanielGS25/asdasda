@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ciudad en Movimiento</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- BARRA DE NAVEGACIÓN (Inferior en móvil, superior en web/escritorio) -->
+    <nav class="main-nav" aria-label="Navegación principal">
+      <div class="nav-inner">
+        <a href="#mi-viaje" class="brand-title">Ciudad en Movimiento</a>
+        <div class="nav-links">
+          <a href="#planear-viaje" id="nav-planear" class="nav-item">
+            <span>Planear</span>
+          </a>
+          <a href="#mi-viaje" id="nav-mi-viaje" class="nav-item">
+            <span>Mi viaje</span>
+          </a>
+          <button type="button" id="nav-guardados" class="nav-item" aria-expanded="false" aria-controls="panel-guardados">
+            <span>Guardados</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- REGIÓN DE ESTADO ACCESIBLE -->
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <!-- VISTA 1: MI VIAJE -->
+    <main id="mi-viaje" class="view" aria-labelledby="title-mi-viaje">
+      <header class="view-header">
+        <div class="container">
+          <h1 id="title-mi-viaje">Mi viaje</h1>
+        </div>
+      </header>
+
+      <div class="container view-content">
+        <div class="field-box" aria-label="Destino del viaje">
+          <span class="field-prefix">Destino:</span>
+          <span id="mv-destino">Centro</span>
+        </div>
+
+        <div class="responsive-grid">
+          <section class="card" aria-label="Información de ruta actual">
+            <h2 id="mv-ruta-titulo" class="card-title">Ruta actual · 48 min</h2>
+            <p id="mv-ruta-detalle" class="card-subtitle">Bus + metro · 1 transbordo</p>
+
+            <details class="card-details">
+              <summary>
+                <span>Ver paradas y horarios</span>
+                <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </summary>
+              <div id="mv-paradas-lista" class="details-body">
+                <ul class="step-list">
+                  <li><strong>16:30</strong> · Abordar Bus 24 en Parada Norte</li>
+                  <li><strong>16:52</strong> · Transbordo a Línea 1 Metro en Estación Central</li>
+                  <li><strong>17:18</strong> · Llegada a Destino: Centro</li>
+                </ul>
+              </div>
+            </details>
+          </section>
+
+          <section id="mv-alerta-card" class="card alert-card" aria-label="Alerta de retraso previsto">
+            <div class="alert-header">
+              <svg class="alert-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <div>
+                <h2 class="alert-title">Retraso previsto</h2>
+                <p class="alert-text">Cierre en Av. Central</p>
+                <p class="alert-suggestion">Ruta sugerida · 36 min</p>
+              </div>
+            </div>
+
+            <div class="stack-actions">
+              <button type="button" id="btn-cambiar-ruta" class="btn btn-primary">
+                Cambiar a esta ruta
+              </button>
+              <button type="button" id="btn-mantener-ruta" class="btn btn-secondary">
+                Mantener mi ruta
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <div class="bottom-single-action">
+          <button type="button" id="btn-compartir-viaje" class="btn btn-secondary">
+            Compartir viaje
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- VISTA 2: RUTA SIN ESCALONES -->
+    <main id="ruta-sin-escalones" class="view" aria-labelledby="title-sin-escalones" hidden>
+      <header class="view-header">
+        <div class="container">
+          <h1 id="title-sin-escalones">Ruta sin escalones</h1>
+        </div>
+      </header>
+
+      <div class="container view-content">
+        <div class="top-controls-bar">
+          <div class="field-box" aria-label="Destino seleccionado">
+            <span class="field-prefix">Destino:</span>
+            <span>Parque Central</span>
+          </div>
+
+          <label class="checkbox-row" for="chk-evitar-escaleras">
+            <input type="checkbox" id="chk-evitar-escaleras" checked>
+            <span>Evitar escaleras</span>
+          </label>
+        </div>
+
+        <div class="responsive-grid">
+          <section class="card alert-card" aria-label="Aviso de accesibilidad">
+            <div class="alert-header">
+              <svg class="alert-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <div>
+                <h2 class="alert-title">Ascensor fuera de servicio</h2>
+                <p class="alert-meta">Estación Norte · Actualizado 16:42</p>
+              </div>
+            </div>
+
+            <details class="card-details">
+              <summary>
+                <span>Ver accesos por tramo</span>
+                <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </summary>
+              <div class="details-body">
+                <ul class="step-list">
+                  <li><strong>Tramo 1 · Acceso Calle Sur:</strong> Rampa operativa</li>
+                  <li><strong>Tramo 2 · Andén Estación Norte:</strong> Ascensor fuera de servicio</li>
+                  <li><strong>Tramo 3 · Salida Parque Central:</strong> Ascensor y rampa operativos</li>
+                </ul>
+              </div>
+            </details>
+          </section>
+
+          <div class="column-stack">
+            <section id="rse-alternativa-card" class="card" aria-label="Ruta alternativa accesible">
+              <h2 id="rse-alt-titulo" class="card-title">Alternativa por Estación Parque</h2>
+              <p id="rse-alt-detalle" class="card-subtitle">Ascensor operativo · +6 min</p>
+            </section>
+
+            <div class="stack-actions">
+              <button type="button" id="btn-usar-alternativa" class="btn btn-primary">
+                Usar alternativa
+              </button>
+              <button type="button" id="btn-editar-filtros" class="btn btn-secondary">
+                Editar filtros
+              </button>
+              <button type="button" id="btn-conservar-ruta" class="btn btn-secondary">
+                Conservar mi ruta
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- VISTA 3: PLANEAR VIAJE -->
+    <main id="planear-viaje" class="view" aria-labelledby="title-planear-viaje" hidden>
+      <header class="view-header">
+        <div class="container">
+          <h1 id="title-planear-viaje">Planear viaje</h1>
+        </div>
+      </header>
+
+      <div class="container view-content">
+        <div class="responsive-grid">
+          <div class="column-stack">
+            <div class="input-field-group">
+              <label for="input-desde">Desde:</label>
+              <input type="text" id="input-desde" value="Casa">
+            </div>
+
+            <div class="input-field-group">
+              <label for="input-hasta">Hasta:</label>
+              <input type="text" id="input-hasta" value="Centro de salud">
+            </div>
+
+            <button type="button" id="btn-dictar-destino" class="btn btn-secondary btn-icon">
+              <svg class="mic-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+              </svg>
+              <span>Dictar destino</span>
+            </button>
+
+            <section id="pv-dictado-card" class="card" aria-label="Revisión de destino dictado">
+              <p class="dictado-label">Destino escuchado</p>
+              <p id="pv-destino-escuchado" class="dictado-value">Centro de salud</p>
+
+              <div id="pv-edit-box" class="edit-box" hidden>
+                <label for="input-corregir-destino" class="sr-only">Corregir destino dictado</label>
+                <input type="text" id="input-corregir-destino" value="Centro de salud">
+                <div class="row-actions">
+                  <button type="button" id="btn-aplicar-edicion" class="btn btn-secondary btn-compact">
+                    Aplicar texto
+                  </button>
+                  <button type="button" id="btn-descartar-dictado" class="btn btn-secondary btn-compact">
+                    Descartar
+                  </button>
+                </div>
+              </div>
+
+              <div id="pv-dictado-botones" class="row-actions">
+                <button type="button" id="btn-confirmar-destino" class="btn btn-secondary btn-compact">
+                  Confirmar destino
+                </button>
+                <button type="button" id="btn-editar-cancelar" class="btn btn-secondary btn-compact">
+                  Editar o cancelar
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <div class="column-stack">
+            <section class="card" aria-label="Resumen de ruta planificada">
+              <h2 id="pv-ruta-titulo" class="card-title">Bus 12 · 25 min</h2>
+              <p id="pv-ruta-salida" class="card-subtitle">Sale de Plaza Norte</p>
+
+              <details class="card-details">
+                <summary>
+                  <span>Ver pasos del viaje</span>
+                  <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </summary>
+                <div id="pv-pasos-lista" class="details-body">
+                  <ol class="step-list">
+                    <li>Camina 4 minutos desde Casa hasta la parada Plaza Norte.</li>
+                    <li>Toma el Bus 12 en dirección Sur (duración aproximada: 18 min).</li>
+                    <li>Baja en la parada Hospital Municipal y camina 3 minutos hasta Centro de salud.</li>
+                  </ol>
+                </div>
+              </details>
+            </section>
+
+            <button type="button" id="btn-guardar-ruta" class="btn btn-primary">
+              Guardar ruta
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- PANEL GUARDADOS -->
+    <aside id="panel-guardados" class="saved-panel" aria-labelledby="title-guardados" hidden>
+      <div class="container saved-panel-inner">
+        <div class="saved-panel-header">
+          <h2 id="title-guardados">Viajes guardados</h2>
+          <button type="button" id="btn-cerrar-guardados" class="btn btn-secondary btn-compact">
+            Cerrar
+          </button>
+        </div>
+        <div id="lista-guardados" class="saved-list"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
